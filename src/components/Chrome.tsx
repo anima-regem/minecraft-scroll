@@ -36,13 +36,13 @@ export function Chrome({ progressRef }: { progressRef: MutableRefObject<number> 
       <header className="nav">
         <button className="nav-logo" onClick={() => go(0)}>
           <span className="logo-cube" />
-          VOXELSCAPE
+          LIVING ISLAND
         </button>
         <nav className="nav-links">
           <button onClick={() => go(0)}>Home</button>
-          <button onClick={() => go(0.25)}>World</button>
-          <button onClick={() => go(0.5)}>Craft</button>
-          <button onClick={() => go(0.75)}>Explore</button>
+          <button onClick={() => go(0.25)}>Island</button>
+          <button onClick={() => go(0.5)}>Engine</button>
+          <button onClick={() => go(0.75)}>Balance</button>
           <button onClick={() => (window.location.hash = '#/playground')}>Playground</button>
         </nav>
         <button

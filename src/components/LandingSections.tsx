@@ -5,27 +5,33 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const FEATURES = [
-  { icon: '⛏️', label: 'Deep Mining', desc: 'Carve tunnels through procedurally layered stone, ore and ancient caverns.' },
-  { icon: '🌲', label: 'Free Building', desc: 'Stack a near-infinite palette of blocks into anything you can imagine.' },
-  { icon: '⚔️', label: 'Survival', desc: 'Brave shifting weather, roaming mobs and the long, cold night.' },
-  { icon: '💎', label: 'Rare Loot', desc: 'Chase glittering diamonds buried deep beneath the floating isles.' },
+  { icon: '🌱', label: 'Living grass', desc: 'Grass grows, diffuses and is grazed back in a logistic tug-of-war across every cell.' },
+  { icon: '🌲', label: 'Spreading forests', desc: 'Trees sprout on rich ground, cast shade and seed their neighbours into slow-marching woods.' },
+  { icon: '🐑', label: 'Roaming herds', desc: 'Grazers drift toward green pasture, breed when well fed and scatter when the hunt begins.' },
+  { icon: '�', label: 'Restless hunters', desc: 'Predators stalk the herds, keeping the whole island in a self-correcting balance.' },
 ];
 
 const STATS = [
-  { value: '128+', label: 'Biomes' },
-  { value: '∞', label: 'Blocks' },
-  { value: '60fps', label: 'Voxels' },
-  { value: '24h', label: 'Day cycle' },
+  { value: '~10 KB', label: 'WASM core' },
+  { value: '9,216', label: 'Sim cells' },
+  { value: '1.2k', label: 'Live agents' },
+  { value: '60 fps', label: 'Instanced' },
 ];
 
 const CYCLE = [
-  { tag: 'Dawn', body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.' },
-  { tag: 'Dusk', body: 'Tempor incididunt ut labore et dolore magna aliqua ut enim ad minim.' },
-  { tag: 'Midnight', body: 'Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.' },
+  { tag: 'Grass', body: 'Sun and soil push grass back across the island — the renewable floor of the whole food web.' },
+  { tag: 'Herds', body: 'Grazers turn pasture into population, swelling wherever the meadows grow thick.' },
+  { tag: 'Hunters', body: 'Predators thin the herds, easing the grazing pressure so the grass — and the cycle — returns.' },
 ];
 
 export function LandingSections() {
   const root = useRef<HTMLDivElement>(null);
+
+  // Smoothly scroll to a fraction of the page (used by the hero buttons).
+  const scrollToFrac = (frac: number) => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: max * frac, behavior: 'smooth' });
+  };
 
   // Reveal each block as it scrolls into view.
   useEffect(() => {
@@ -53,15 +59,20 @@ export function LandingSections() {
       {/* Hero */}
       <section className="section section--center">
         <div className="hero" data-reveal>
-          <span className="eyebrow">Procedural voxel engine</span>
-          <h1 className="display hero-title">VOXELSCAPE</h1>
+          <span className="eyebrow">WebAssembly ecosystem</span>
+          <h1 className="display hero-title">LIVING ISLAND</h1>
           <p className="lead">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-            incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.
+            A procedurally grown island where grass, forests, herds and hunters play out a
+            self-balancing food web — every blade and beast simulated in WebAssembly, sixty
+            times a second.
           </p>
           <div className="btn-row">
-            <button className="mc-button">Start Building</button>
-            <button className="mc-button mc-button--ghost">Watch Trailer</button>
+            <button className="mc-button" onClick={() => (window.location.hash = '#/playground')}>
+              Step onto the island
+            </button>
+            <button className="mc-button mc-button--ghost" onClick={() => scrollToFrac(0.5)}>
+              How it works
+            </button>
           </div>
         </div>
       </section>
@@ -69,11 +80,12 @@ export function LandingSections() {
       {/* Features */}
       <section className="section section--left">
         <div className="panel" data-reveal>
-          <span className="eyebrow">01 — The World</span>
-          <h2 className="display panel-title">A WORLD THAT BREATHES</h2>
+          <span className="eyebrow">01 — The Island</span>
+          <h2 className="display panel-title">AN ISLAND THAT LIVES</h2>
           <p className="muted">
-            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-            fugiat nulla pariatur excepteur sint occaecat cupidatat non proident.
+            From a single seed, a ridged landmass rises out of the sea. Grass films the soil,
+            forests take root on the high ground, and the first herds find their footing — no
+            scripted set-pieces, just simple rules compounding into a world.
           </p>
           <div className="feature-grid">
             {FEATURES.map((f) => (
@@ -90,15 +102,16 @@ export function LandingSections() {
       {/* Craft + stats */}
       <section className="section section--right">
         <div className="panel" data-reveal>
-          <span className="eyebrow">02 — The Craft</span>
-          <h2 className="display panel-title">FORGE · MINE · SURVIVE</h2>
+          <span className="eyebrow">02 — The Engine</span>
+          <h2 className="display panel-title">RULES, NOT SCRIPTS</h2>
           <p className="muted">
-            Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
-            consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+            The entire world — terrain, grass, forests and every animal — runs inside a tiny
+            WebAssembly module compiled from AssemblyScript. State lives in linear memory and is
+            handed to the renderer as zero-copy typed arrays.
           </p>
           <p className="muted">
-            Qui dolorem ipsum quia dolor sit amet consectetur adipisci velit sed quia non numquam
-            eius modi tempora incidunt.
+            Thousands of plants and creatures draw through instanced meshes — a handful of draw
+            calls a frame — so the simulation stays buttery while it quietly rebalances itself.
           </p>
           <div className="stats">
             {STATS.map((s) => (
@@ -114,11 +127,12 @@ export function LandingSections() {
       {/* Day / night cycle */}
       <section className="section section--left">
         <div className="panel" data-reveal>
-          <span className="eyebrow">03 — The Cycle</span>
-          <h2 className="display panel-title">FROM DUSK TILL DAWN</h2>
+          <span className="eyebrow">03 — The Food Web</span>
+          <h2 className="display panel-title">A WORLD IN BALANCE</h2>
           <p className="muted">
-            At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-            voluptatum deleniti atque corrupti quos dolores.
+            Grass feeds the grazers, grazers feed the predators, and each population reins in the
+            next. Push any one too far and the island answers — booming, crashing and settling
+            back toward equilibrium, all on its own.
           </p>
           <div className="cycle-grid">
             {CYCLE.map((c) => (
@@ -134,12 +148,12 @@ export function LandingSections() {
       {/* Finale */}
       <section className="section section--center">
         <div className="hero" data-reveal>
-          <div className="finale-gem diamond-bounce">💎</div>
-          <span className="eyebrow">04 — The Prize</span>
-          <h2 className="display hero-title finale-title">CLAIM YOUR DIAMOND</h2>
+          <div className="finale-gem diamond-bounce">🌿</div>
+          <span className="eyebrow">04 — Step Inside</span>
+          <h2 className="display hero-title finale-title">EXPLORE THE ISLAND</h2>
           <p className="lead">
-            Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt
-            mollit anim id est laborum.
+            Drop into the living world and fly through it in first person. Pause time, step a
+            single tick, reseed the life, or grow an entirely new island from scratch.
           </p>
           <div className="btn-row">
             <button
@@ -152,9 +166,9 @@ export function LandingSections() {
         </div>
 
         <footer className="footer">
-          <span>© VOXELSCAPE</span>
-          <span>Crafted with React Three Fiber</span>
-          <span>Scroll up to relive the cycle</span>
+          <span>© LIVING ISLAND</span>
+          <span>Simulated in WebAssembly · Rendered with React Three Fiber</span>
+          <span>Scroll up to rewind the day</span>
         </footer>
       </section>
     </main>
