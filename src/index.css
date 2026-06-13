@@ -107,11 +107,12 @@ body {
 .lead {
   font-size: clamp(1rem, 1.4vw, 1.18rem);
   line-height: 1.7;
-  color: rgba(238, 240, 255, 0.82);
+  color: rgba(238, 240, 255, 0.92);
   max-width: 540px;
+  text-shadow: 0 1px 14px rgba(5, 6, 12, 0.6);
 }
 .muted {
-  color: rgba(238, 240, 255, 0.72);
+  color: rgba(238, 240, 255, 0.82);
   line-height: 1.7;
   margin-bottom: 1rem;
 }
@@ -122,6 +123,21 @@ body {
 }
 .section--center .hero {
   margin: 0 auto;
+  position: relative;
+}
+/* Soft scrim so centered text stays legible over the bright 3D scene */
+.section--center .hero::before {
+  content: '';
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 6, 12, 0.62),
+    rgba(5, 6, 12, 0.34) 48%,
+    transparent 76%
+  );
 }
 .section--center .lead {
   margin-left: auto;
@@ -181,9 +197,9 @@ body {
   margin-bottom: 0.3rem;
 }
 .feature-desc {
-  font-size: 0.82rem;
-  color: rgba(238, 240, 255, 0.62);
-  line-height: 1.55;
+  font-size: 0.84rem;
+  color: rgba(238, 240, 255, 0.8);
+  line-height: 1.6;
 }
 
 /* ---- Stats ---- */
@@ -203,7 +219,7 @@ body {
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(238, 240, 255, 0.5);
+  color: rgba(238, 240, 255, 0.68);
   margin-top: 0.45rem;
 }
 
@@ -222,8 +238,11 @@ body {
 }
 .cycle-tag {
   display: inline-block;
-  font-family: var(--font-display);
-  font-size: 0.58rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--cyan);
   margin-bottom: 0.7rem;
 }
